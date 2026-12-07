@@ -4,15 +4,27 @@
     <SolidColorBrush x:Key="PrimaryBrush" Color="#0A66C2"/>
     <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#004182"/>
     <SolidColorBrush x:Key="PrimaryLightBrush" Color="#E8F1FB"/>
-    <SolidColorBrush x:Key="BackgroundBrush" Color="#F3F2EF"/>
+    <SolidColorBrush x:Key="SelectedItemBrush" Color="#F5F9FE"/>
+    <SolidColorBrush x:Key="BackgroundBrush" Color="#F4F2EE"/>
     <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFF"/>
     <SolidColorBrush x:Key="SurfaceBorderBrush" Color="#E0DFDC"/>
+    <SolidColorBrush x:Key="HoverBorderBrush" Color="#B9B7B3"/>
+    <SolidColorBrush x:Key="SubtleBrush" Color="#F3F2EF"/>
     <SolidColorBrush x:Key="TextBrush" Color="#1D2226"/>
     <SolidColorBrush x:Key="TextSecondaryBrush" Color="#666666"/>
+    <SolidColorBrush x:Key="PlaceholderBrush" Color="#9A9A9A"/>
     <SolidColorBrush x:Key="DangerBrush" Color="#CC1016"/>
+    <SolidColorBrush x:Key="DangerHoverBrush" Color="#A50D12"/>
+    <SolidColorBrush x:Key="DangerLightBrush" Color="#FDECEC"/>
     <SolidColorBrush x:Key="SuccessBrush" Color="#057642"/>
+    <SolidColorBrush x:Key="SuccessLightBrush" Color="#E6F4EC"/>
     <SolidColorBrush x:Key="WarningBackgroundBrush" Color="#FFF4E5"/>
     <SolidColorBrush x:Key="WarningTextBrush" Color="#915907"/>
+    <SolidColorBrush x:Key="NeutralLightBrush" Color="#EEEEEE"/>
     <SolidColorBrush x:Key="DisabledBrush" Color="#D5D5D5"/>
+    <SolidColorBrush x:Key="ToastBrush" Color="#1D2226"/>
+    <SolidColorBrush x:Key="OverlayBrush" Color="#661D2226"/>
+    <SolidColorBrush x:Key="ScrollThumbBrush" Color="#C4C2BE"/>
+    <SolidColorBrush x:Key="ScrollThumbHoverBrush" Color="#8F8D89"/>
 
 </ResourceDictionary>
