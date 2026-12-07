@@ -1,0 +1,39 @@
+<UserControl x:Class="EmploymentService.UI.Views.Tabs.HomeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="{Binding Greeting}" Style="{StaticResource HeaderText}"/>
+                    <TextBlock Text="Сводная информация по вашей учётной записи" Style="{StaticResource SubHeaderText}"
+                               Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <Border Background="{StaticResource WarningBackgroundBrush}" CornerRadius="8" Padding="16" Margin="0,16,0,0"
+                    Visibility="{Binding WarningMessage, Converter={StaticResource StringToVisibility}}">
+                <TextBlock Text="{Binding WarningMessage}" Foreground="{StaticResource WarningTextBrush}" TextWrapping="Wrap"/>
+            </Border>
+
+            <ItemsControl ItemsSource="{Binding Stats}" Margin="-8,8,-8,0">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="4"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Card}" Margin="8">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Value}" FontSize="32" FontWeight="SemiBold"
+                                           Foreground="{StaticResource PrimaryBrush}"/>
+                                <TextBlock Text="{Binding Title}" Style="{StaticResource SubHeaderText}"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
