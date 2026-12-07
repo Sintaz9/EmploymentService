@@ -15,7 +15,7 @@
                 </StackPanel>
 
                 <TextBlock Text="Email" Style="{StaticResource LabelText}"/>
-                <TextBox Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBox Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}" MaxLength="256"/>
 
                 <TextBlock Text="Пароль (не менее 6 символов)" Style="{StaticResource LabelText}"/>
                 <PasswordBox helpers:PasswordBoxHelper.BoundPassword="{Binding Password, UpdateSourceTrigger=PropertyChanged}"/>
@@ -25,23 +25,23 @@
 
                 <StackPanel Visibility="{Binding IsJobSeeker, Converter={StaticResource BoolToVisibility}}">
                     <TextBlock Text="Фамилия" Style="{StaticResource LabelText}"/>
-                    <TextBox Text="{Binding LastName, UpdateSourceTrigger=PropertyChanged}"/>
+                    <TextBox Text="{Binding LastName, UpdateSourceTrigger=PropertyChanged}" MaxLength="100"/>
                     <TextBlock Text="Имя" Style="{StaticResource LabelText}"/>
-                    <TextBox Text="{Binding FirstName, UpdateSourceTrigger=PropertyChanged}"/>
+                    <TextBox Text="{Binding FirstName, UpdateSourceTrigger=PropertyChanged}" MaxLength="100"/>
                 </StackPanel>
 
                 <StackPanel Visibility="{Binding IsEmployer, Converter={StaticResource BoolToVisibility}}">
                     <TextBlock Text="Название организации" Style="{StaticResource LabelText}"/>
-                    <TextBox Text="{Binding CompanyName, UpdateSourceTrigger=PropertyChanged}"/>
+                    <TextBox Text="{Binding CompanyName, UpdateSourceTrigger=PropertyChanged}" MaxLength="200"/>
                     <TextBlock Text="УНП (9 цифр)" Style="{StaticResource LabelText}"/>
                     <TextBox Text="{Binding Unp, UpdateSourceTrigger=PropertyChanged}" MaxLength="9"/>
                 </StackPanel>
 
                 <TextBlock Text="Город" Style="{StaticResource LabelText}"/>
-                <TextBox Text="{Binding City, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBox Text="{Binding City, UpdateSourceTrigger=PropertyChanged}" MaxLength="100"/>
 
                 <TextBlock Text="Телефон" Style="{StaticResource LabelText}"/>
-                <TextBox Text="{Binding Phone, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBox Text="{Binding Phone, UpdateSourceTrigger=PropertyChanged}" MaxLength="30"/>
 
                 <Border Background="{StaticResource WarningBackgroundBrush}" CornerRadius="6" Padding="12" Margin="0,16,0,0"
                         Visibility="{Binding IsEmployer, Converter={StaticResource BoolToVisibility}}">

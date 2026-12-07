@@ -48,6 +48,10 @@ public class AuthService : IAuthService
         var error = ValidateCredentials(request.Email, request.Password);
         if (error == null && (string.IsNullOrWhiteSpace(request.FirstName) || string.IsNullOrWhiteSpace(request.LastName)))
             error = "Укажите имя и фамилию.";
+        error ??= CheckLength(request.FirstName, 100, "Имя")
+                  ?? CheckLength(request.LastName, 100, "Фамилия")
+                  ?? CheckLength(request.Phone, 30, "Телефон")
+                  ?? CheckLength(request.City, 100, "Город");
         if (error != null)
             return AuthResult.Fail(error);
 
@@ -79,6 +83,9 @@ public class AuthService : IAuthService
             error = "Укажите название организации.";
         if (error == null && !UnpRegex.IsMatch(request.Unp.Trim()))
             error = "УНП должен состоять из 9 цифр.";
+        error ??= CheckLength(request.CompanyName, 200, "Название организации")
+                  ?? CheckLength(request.Phone, 30, "Телефон")
+                  ?? CheckLength(request.City, 100, "Город");
         if (error != null)
             return AuthResult.Fail(error);
 
@@ -117,12 +124,18 @@ public class AuthService : IAuthService
 
     private static string? ValidateCredentials(string email, string password)
     {
-        if (!EmailRegex.IsMatch(Normalize(email)))
+        var normalized = Normalize(email);
+        if (!EmailRegex.IsMatch(normalized) || normalized.Length > 256)
             return "Введите корректный email.";
         if (string.IsNullOrEmpty(password) || password.Length < MinPasswordLength)
             return $"Пароль должен содержать не менее {MinPasswordLength} символов.";
         return null;
     }
+
+    private static string? CheckLength(string? value, int maxLength, string fieldName) =>
+        value != null && value.Trim().Length > maxLength
+            ? $"Поле «{fieldName}» не должно превышать {maxLength} символов."
+            : null;
 
     private static string Normalize(string? email) => (email ?? string.Empty).Trim().ToLowerInvariant();
 }
