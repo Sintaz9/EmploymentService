@@ -2,11 +2,16 @@ using System.Windows;
 using System.Windows.Threading;
 using EmploymentService.Data;
 using EmploymentService.Domain.Interfaces;
+using EmploymentService.Services.Applications;
 using EmploymentService.Services.Auth;
 using EmploymentService.Services.Dashboard;
+using EmploymentService.Services.Rates;
+using EmploymentService.Services.Resumes;
 using EmploymentService.Services.Security;
 using EmploymentService.Services.Seeding;
 using EmploymentService.Services.Session;
+using EmploymentService.Services.Vacancies;
+using EmploymentService.UI.Dialogs;
 using EmploymentService.UI.Factories;
 using EmploymentService.UI.Navigation;
 using EmploymentService.UI.ViewModels;
@@ -74,15 +79,24 @@ public partial class App : Application
         services.AddSingleton<IAuthService, AuthService>();
         services.AddSingleton<IDashboardService, DashboardService>();
         services.AddSingleton<IDataSeeder, DataSeeder>();
+        services.AddSingleton<ICurrencyRateSource, DatabaseCurrencyRateSource>();
+        services.AddSingleton<IVacancyService, VacancyService>();
+        services.AddSingleton<IResumeService, ResumeService>();
+        services.AddSingleton<IApplicationService, ApplicationService>();
 
         services.AddSingleton<INavigationService, NavigationService>();
         services.AddSingleton<ITabFactory, TabFactory>();
+        services.AddSingleton<DialogService>();
+        services.AddSingleton<IDialogService>(sp => sp.GetRequiredService<DialogService>());
 
         services.AddSingleton<MainViewModel>();
         services.AddTransient<LoginViewModel>();
         services.AddTransient<RegisterViewModel>();
         services.AddTransient<ShellViewModel>();
         services.AddTransient<HomeViewModel>();
+        services.AddTransient<VacanciesViewModel>();
+        services.AddTransient<MyApplicationsViewModel>();
+        services.AddTransient<ResumesViewModel>();
 
         services.AddSingleton<MainWindow>();
 

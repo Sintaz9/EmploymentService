@@ -1,6 +1,36 @@
 <UserControl x:Class="EmploymentService.UI.Views.Tabs.HomeView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <!-- Кнопка-карточка: иконка берётся из Tag, подпись из Content -->
+        <Style x:Key="ActionCard" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="8"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Root" Background="{StaticResource SurfaceBrush}" CornerRadius="10" Padding="20"
+                                BorderBrush="{StaticResource SurfaceBorderBrush}" BorderThickness="1">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Background="{StaticResource PrimaryLightBrush}" CornerRadius="10" Width="44" Height="44">
+                                    <TextBlock Text="{TemplateBinding Tag}" Style="{StaticResource Icon}" FontSize="18"
+                                               HorizontalAlignment="Center" Foreground="{StaticResource PrimaryBrush}"/>
+                                </Border>
+                                <TextBlock Text="{TemplateBinding Content}" FontWeight="SemiBold" FontSize="15"
+                                           Foreground="{StaticResource TextBrush}" VerticalAlignment="Center" Margin="14,0,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource PrimaryBrush}"/>
+                                <Setter TargetName="Root" Property="Background" Value="{StaticResource SelectedItemBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel>
             <Border Style="{StaticResource Card}">
@@ -34,6 +64,19 @@
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
+
+            <!-- Быстрые действия соискателя: каждая функция в один клик с главной -->
+            <StackPanel Margin="0,8,0,0" Visibility="{Binding IsJobSeeker, Converter={StaticResource BoolToVisibility}}">
+                <TextBlock Text="Быстрые действия" Style="{StaticResource SectionTitle}" Margin="4,8,0,8"/>
+                <UniformGrid Columns="3" Margin="-8,0">
+                    <Button Style="{StaticResource ActionCard}" Command="{Binding OpenTabCommand}" CommandParameter="Vacancies"
+                            Tag="&#xE721;" Content="Найти вакансию"/>
+                    <Button Style="{StaticResource ActionCard}" Command="{Binding OpenTabCommand}" CommandParameter="Resumes"
+                            Tag="&#xE8A5;" Content="Заполнить резюме"/>
+                    <Button Style="{StaticResource ActionCard}" Command="{Binding OpenTabCommand}" CommandParameter="Applications"
+                            Tag="&#xE724;" Content="Проверить отклики"/>
+                </UniformGrid>
+            </StackPanel>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

@@ -23,9 +23,9 @@ public class TabFactory : ITabFactory
             UserRole.JobSeeker => new List<TabViewModelBase>
             {
                 home,
-                new PlaceholderTabViewModel("Вакансии", "\uE821"),
-                new PlaceholderTabViewModel("Мои отклики", "\uE724"),
-                new PlaceholderTabViewModel("Резюме", "\uE8A5"),
+                _serviceProvider.GetRequiredService<VacanciesViewModel>(),
+                _serviceProvider.GetRequiredService<MyApplicationsViewModel>(),
+                _serviceProvider.GetRequiredService<ResumesViewModel>(),
                 new PlaceholderTabViewModel("Работодатели", "\uE779"),
                 new PlaceholderTabViewModel("Уведомления", "\uEA8F"),
                 new PlaceholderTabViewModel("Профиль", "\uE77B")
