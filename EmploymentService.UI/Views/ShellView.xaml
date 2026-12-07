@@ -40,5 +40,36 @@
 
         <ContentControl Grid.Row="1" Content="{Binding SelectedTab}" Margin="24"
                         MaxWidth="1100" HorizontalAlignment="Stretch"/>
+
+        <!-- Всплывающее уведомление о результате действия -->
+        <Border Grid.Row="1" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,32"
+                CornerRadius="10" Padding="18,12" MaxWidth="520"
+                Visibility="{Binding Toast, Converter={StaticResource NullToVisibility}}">
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Setter Property="Background" Value="{StaticResource ToastBrush}"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Toast.IsError}" Value="True">
+                            <Setter Property="Background" Value="{StaticResource DangerBrush}"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="18" ShadowDepth="4" Opacity="0.25"/>
+            </Border.Effect>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="&#xE73E;" Style="{StaticResource Icon}" Foreground="#7FD1A4" FontSize="14"/>
+                <TextBlock Grid.Column="1" Text="{Binding Toast.Text}" Foreground="White" Margin="10,0,16,0"
+                           TextWrapping="Wrap" VerticalAlignment="Center"/>
+                <Button Grid.Column="2" Style="{StaticResource LinkButton}" Content="Закрыть" Foreground="#B9D7F5"
+                        Command="{Binding HideToastCommand}" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
     </Grid>
 </UserControl>

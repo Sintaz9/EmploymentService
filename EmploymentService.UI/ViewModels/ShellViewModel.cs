@@ -1,22 +1,30 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
 using EmploymentService.Domain.Enums;
 using EmploymentService.Services.Auth;
 using EmploymentService.Services.Session;
 using EmploymentService.UI.Factories;
+using EmploymentService.UI.Messages;
 using EmploymentService.UI.Navigation;
 using EmploymentService.UI.ViewModels.Tabs;
 
 namespace EmploymentService.UI.ViewModels;
 
-public partial class ShellViewModel : ObservableObject
+public partial class ShellViewModel : ObservableObject, IRecipient<ToastMessage>, IRecipient<SwitchTabMessage>
 {
+    private static readonly TimeSpan ToastDuration = TimeSpan.FromSeconds(3);
+
     private readonly IAuthService _authService;
     private readonly INavigationService _navigation;
+    private CancellationTokenSource? _toastCts;
 
     [ObservableProperty]
     private TabViewModelBase? _selectedTab;
+
+    [ObservableProperty]
+    private ToastMessage? _toast;
 
     public ShellViewModel(ISessionService session, IAuthService authService, ITabFactory tabFactory,
         INavigationService navigation)
@@ -40,6 +48,8 @@ public partial class ShellViewModel : ObservableObject
 
         Tabs = new ObservableCollection<TabViewModelBase>(tabFactory.CreateTabs(user.Role));
         SelectedTab = Tabs.FirstOrDefault();
+
+        WeakReferenceMessenger.Default.RegisterAll(this);
     }
 
     public ObservableCollection<TabViewModelBase> Tabs { get; }
@@ -52,9 +62,36 @@ public partial class ShellViewModel : ObservableObject
             await value.LoadAsync();
     }
 
+    public async void Receive(ToastMessage message)
+    {
+        _toastCts?.Cancel();
+        var cts = _toastCts = new CancellationTokenSource();
+        Toast = message;
+        try
+        {
+            await Task.Delay(ToastDuration, cts.Token);
+            Toast = null;
+        }
+        catch (TaskCanceledException)
+        {
+            // Показано новое уведомление — старое скрывать не нужно
+        }
+    }
+
+    public void Receive(SwitchTabMessage message)
+    {
+        var tab = Tabs.FirstOrDefault(t => t.GetType() == message.TabViewModelType);
+        if (tab != null)
+            SelectedTab = tab;
+    }
+
+    [RelayCommand]
+    private void HideToast() => Toast = null;
+
     [RelayCommand]
     private void Logout()
     {
+        WeakReferenceMessenger.Default.UnregisterAll(this);
         _authService.Logout();
         _navigation.NavigateTo<LoginViewModel>();
     }

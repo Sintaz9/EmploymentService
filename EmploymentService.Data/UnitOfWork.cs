@@ -15,9 +15,9 @@ public class UnitOfWork : IUnitOfWork
         JobSeekers = new Repository<JobSeekerProfile>(context);
         Employers = new Repository<EmployerProfile>(context);
         Categories = new Repository<Category>(context);
-        Vacancies = new Repository<Vacancy>(context);
+        Vacancies = new VacancyRepository(context);
         Resumes = new Repository<Resume>(context);
-        Applications = new Repository<JobApplication>(context);
+        Applications = new ApplicationRepository(context);
         Reviews = new Repository<Review>(context);
         Complaints = new Repository<Complaint>(context);
         Notifications = new Repository<Notification>(context);
@@ -28,9 +28,9 @@ public class UnitOfWork : IUnitOfWork
     public IRepository<JobSeekerProfile> JobSeekers { get; }
     public IRepository<EmployerProfile> Employers { get; }
     public IRepository<Category> Categories { get; }
-    public IRepository<Vacancy> Vacancies { get; }
+    public IVacancyRepository Vacancies { get; }
     public IRepository<Resume> Resumes { get; }
-    public IRepository<JobApplication> Applications { get; }
+    public IApplicationRepository Applications { get; }
     public IRepository<Review> Reviews { get; }
     public IRepository<Complaint> Complaints { get; }
     public IRepository<Notification> Notifications { get; }

@@ -19,6 +19,15 @@
     <DataTemplate DataType="{x:Type tabs:HomeViewModel}">
         <tabViews:HomeView/>
     </DataTemplate>
+    <DataTemplate DataType="{x:Type tabs:VacanciesViewModel}">
+        <tabViews:VacanciesView/>
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type tabs:MyApplicationsViewModel}">
+        <tabViews:MyApplicationsView/>
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type tabs:ResumesViewModel}">
+        <tabViews:ResumesView/>
+    </DataTemplate>
     <DataTemplate DataType="{x:Type tabs:PlaceholderTabViewModel}">
         <tabViews:PlaceholderView/>
     </DataTemplate>

@@ -1,0 +1,275 @@
+<UserControl x:Class="EmploymentService.UI.Views.Tabs.VacanciesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Поиск и фильтры -->
+        <Border Style="{StaticResource ElevatedCard}" Padding="20">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox Style="{StaticResource SearchBox}" Tag="Должность, ключевые слова или компания"
+                             Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" MaxLength="100">
+                        <TextBox.InputBindings>
+                            <KeyBinding Key="Enter" Command="{Binding SearchCommand}"/>
+                        </TextBox.InputBindings>
+                    </TextBox>
+                    <Button Grid.Column="1" Content="Найти" Height="44" Padding="28,0" Margin="12,0,0,0"
+                            Command="{Binding SearchCommand}"/>
+                </Grid>
+
+                <Grid Margin="0,12,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.3*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <ComboBox ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory}"
+                              DisplayMemberPath="Text" ToolTip="Категория"/>
+                    <ComboBox Grid.Column="1" Margin="8,0,0,0" ItemsSource="{Binding Cities}"
+                              SelectedItem="{Binding SelectedCity}" ToolTip="Город"/>
+                    <ComboBox Grid.Column="2" Margin="8,0,0,0" ItemsSource="{Binding EmploymentTypes}"
+                              SelectedItem="{Binding SelectedEmploymentType}" DisplayMemberPath="Text"
+                              ToolTip="Тип занятости"/>
+                    <TextBox Grid.Column="3" Margin="8,0,0,0" Tag="Зарплата от, BYN" MaxLength="9"
+                             Text="{Binding MinSalaryText, UpdateSourceTrigger=PropertyChanged}"
+                             ToolTip="Учитываются вакансии в любой валюте после пересчёта в BYN">
+                        <TextBox.InputBindings>
+                            <KeyBinding Key="Enter" Command="{Binding SearchCommand}"/>
+                        </TextBox.InputBindings>
+                    </TextBox>
+                    <ComboBox Grid.Column="4" Margin="8,0,0,0" ItemsSource="{Binding Sorts}"
+                              SelectedItem="{Binding SelectedSort}" DisplayMemberPath="Text" ToolTip="Сортировка"/>
+                    <Button Grid.Column="5" Style="{StaticResource GhostButton}" Margin="8,0,0,0"
+                            Command="{Binding ResetFiltersCommand}" ToolTip="Сбросить фильтры">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE72C;" Style="{StaticResource Icon}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+                            <TextBlock Text="Сбросить" Margin="6,0,0,0"/>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+                <TextBlock Text="{Binding FilterError}" Style="{StaticResource ErrorText}" Margin="0,8,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <TextBlock Grid.Row="1" Text="{Binding ResultsText}" FontWeight="SemiBold" Margin="4,16,0,10"
+                   Foreground="{StaticResource TextSecondaryBrush}"/>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="400"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Список вакансий -->
+            <ListBox Style="{StaticResource CardList}" ItemsSource="{Binding Vacancies}"
+                     SelectedItem="{Binding SelectedVacancy}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource Avatar}" Background="{Binding AvatarColor}">
+                                <TextBlock Text="{Binding CompanyInitials}" Style="{StaticResource AvatarText}"/>
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                                <TextBlock Text="{Binding Title}" FontSize="15" FontWeight="SemiBold"
+                                           Foreground="{StaticResource PrimaryBrush}" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding CompanyName}" Foreground="{StaticResource TextBrush}" Margin="0,2,0,0"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                    <TextBlock Text="&#xE707;" Style="{StaticResource Icon}" FontSize="12"/>
+                                    <TextBlock Text="{Binding City}" Style="{StaticResource CaptionText}" Margin="4,0,0,0"/>
+                                    <TextBlock Text=" · " Style="{StaticResource CaptionText}"/>
+                                    <TextBlock Text="{Binding PostedText}" Style="{StaticResource CaptionText}"/>
+                                </StackPanel>
+                                <TextBlock Text="{Binding SalaryText}" FontWeight="SemiBold" Margin="0,8,0,0"
+                                           Foreground="{StaticResource TextBrush}"/>
+                                <Border Style="{StaticResource Chip}" Background="{StaticResource SuccessLightBrush}"
+                                        HorizontalAlignment="Left" Margin="0,8,0,0"
+                                        Visibility="{Binding HasApplied, Converter={StaticResource BoolToVisibility}}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE73E;" Style="{StaticResource Icon}" FontSize="11"
+                                                   Foreground="{StaticResource SuccessBrush}"/>
+                                        <TextBlock Text="{Binding ApplicationStatusText}" Style="{StaticResource ChipText}"
+                                                   Foreground="{StaticResource SuccessBrush}" Margin="6,0,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <!-- Пустой результат поиска -->
+            <Border Style="{StaticResource Card}" VerticalAlignment="Top" Padding="32"
+                    Visibility="{Binding Vacancies.Count, Converter={StaticResource ZeroToVisibility}}">
+                <StackPanel HorizontalAlignment="Center">
+                    <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" FontSize="36" HorizontalAlignment="Center"
+                               Foreground="{StaticResource PrimaryBrush}"/>
+                    <TextBlock Text="Вакансий не найдено" Style="{StaticResource SectionTitle}" HorizontalAlignment="Center"
+                               Margin="0,12,0,4"/>
+                    <TextBlock Text="Попробуйте изменить условия поиска" Style="{StaticResource SubHeaderText}"
+                               HorizontalAlignment="Center"/>
+                    <Button Content="Сбросить фильтры" Style="{StaticResource SecondaryButton}" Margin="0,16,0,0"
+                            HorizontalAlignment="Center" Command="{Binding ResetFiltersCommand}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Подробности вакансии -->
+            <Border Grid.Column="2" Style="{StaticResource ElevatedCard}" Padding="0">
+                <Grid>
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center"
+                                Visibility="{Binding SelectedVacancy, Converter={StaticResource InverseNullToVisibility}}">
+                        <TextBlock Text="&#xE821;" Style="{StaticResource Icon}" FontSize="40" HorizontalAlignment="Center"
+                                   Foreground="{StaticResource DisabledBrush}"/>
+                        <TextBlock Text="Выберите вакансию, чтобы увидеть подробности" Style="{StaticResource SubHeaderText}"
+                                   Margin="0,12,0,0"/>
+                    </StackPanel>
+
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="28,24"
+                                  Visibility="{Binding SelectedVacancy, Converter={StaticResource NullToVisibility}}">
+                        <StackPanel>
+                            <StackPanel DataContext="{Binding SelectedVacancy}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Style="{StaticResource Avatar}" Width="56" Height="56" CornerRadius="12"
+                                            Background="{Binding AvatarColor}">
+                                        <TextBlock Text="{Binding CompanyInitials}" Style="{StaticResource AvatarText}" FontSize="18"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" Margin="16,0,0,0">
+                                        <TextBlock Text="{Binding Title}" Style="{StaticResource HeaderText}" FontSize="22"
+                                                   TextWrapping="Wrap"/>
+                                        <TextBlock Text="{Binding CompanyName}" FontSize="15" Margin="0,4,0,0"
+                                                   Foreground="{StaticResource TextBrush}"/>
+                                        <TextBlock Style="{StaticResource CaptionText}" Margin="0,4,0,0">
+                                            <Run Text="{Binding City, Mode=OneWay}"/>
+                                            <Run Text=" · опубликовано "/>
+                                            <Run Text="{Binding PostedText, Mode=OneWay}"/>
+                                        </TextBlock>
+                                    </StackPanel>
+                                </Grid>
+
+                                <WrapPanel Margin="0,16,0,0">
+                                    <Border Style="{StaticResource Chip}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="&#xE821;" Style="{StaticResource Icon}" FontSize="11"/>
+                                            <TextBlock Text="{Binding EmploymentTypeText}" Style="{StaticResource ChipText}" Margin="6,0,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Style="{StaticResource Chip}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="&#xE8EC;" Style="{StaticResource Icon}" FontSize="11"/>
+                                            <TextBlock Text="{Binding CategoryName}" Style="{StaticResource ChipText}" Margin="6,0,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Style="{StaticResource Chip}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="&#xE707;" Style="{StaticResource Icon}" FontSize="11"/>
+                                            <TextBlock Text="{Binding City}" Style="{StaticResource ChipText}" Margin="6,0,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                </WrapPanel>
+
+                                <TextBlock Text="{Binding SalaryText}" FontSize="20" FontWeight="SemiBold" Margin="0,10,0,0"
+                                           Foreground="{StaticResource TextBrush}"/>
+                                <TextBlock Text="{Binding SalaryInBynText}" Style="{StaticResource CaptionText}" Margin="0,2,0,0"
+                                           Visibility="{Binding SalaryInBynText, Converter={StaticResource StringToVisibility}}"/>
+                            </StackPanel>
+
+                            <!-- Отклик -->
+                            <StackPanel Margin="0,20,0,0"
+                                        Visibility="{Binding SelectedVacancy.CanApply, Converter={StaticResource BoolToVisibility}}">
+                                <Button HorizontalAlignment="Left" Padding="28,0" Command="{Binding OpenApplyPanelCommand}"
+                                        Visibility="{Binding IsApplyPanelOpen, Converter={StaticResource InverseBoolToVisibility}}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE724;" Style="{StaticResource Icon}" Foreground="White"/>
+                                        <TextBlock Text="Откликнуться" Margin="8,0,0,0"/>
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+
+                            <Border Background="{StaticResource SuccessLightBrush}" CornerRadius="10" Padding="14,10"
+                                    Margin="0,20,0,0" HorizontalAlignment="Left"
+                                    Visibility="{Binding SelectedVacancy.HasApplied, Converter={StaticResource BoolToVisibility}}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE73E;" Style="{StaticResource Icon}" Foreground="{StaticResource SuccessBrush}"/>
+                                    <TextBlock Text="{Binding SelectedVacancy.ApplicationStatusText}" Margin="8,0,0,0"
+                                               FontWeight="SemiBold" Foreground="{StaticResource SuccessBrush}"/>
+                                    <TextBlock Text=" — следите за статусом во вкладке «Мои отклики»"
+                                               Foreground="{StaticResource SuccessBrush}"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Background="{StaticResource SubtleBrush}" CornerRadius="10" Padding="20" Margin="0,16,0,0"
+                                    Visibility="{Binding IsApplyPanelOpen, Converter={StaticResource BoolToVisibility}}">
+                                <StackPanel>
+                                    <TextBlock Text="Отклик на вакансию" Style="{StaticResource SectionTitle}" Margin="0"/>
+
+                                    <StackPanel Visibility="{Binding MyResumes.Count, Converter={StaticResource ZeroToVisibility}}">
+                                        <TextBlock Text="Чтобы откликнуться, создайте хотя бы одно резюме." Margin="0,8,0,0"
+                                                   Style="{StaticResource SubHeaderText}"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                                            <Button Content="Создать резюме" Command="{Binding GoToResumesCommand}"/>
+                                            <Button Content="Отмена" Style="{StaticResource GhostButton}" Margin="8,0,0,0"
+                                                    Command="{Binding CloseApplyPanelCommand}"/>
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                    <StackPanel Visibility="{Binding MyResumes.Count, Converter={StaticResource NonZeroToVisibility}}">
+                                        <TextBlock Text="Резюме" Style="{StaticResource LabelText}"/>
+                                        <ComboBox ItemsSource="{Binding MyResumes}" SelectedItem="{Binding SelectedResume}"
+                                                  DisplayMemberPath="Title"/>
+                                        <TextBlock Text="Сопроводительное письмо (необязательно)" Style="{StaticResource LabelText}"/>
+                                        <TextBox Style="{StaticResource MultilineTextBox}" MaxLength="2000"
+                                                 Tag="Расскажите, почему вас заинтересовала вакансия"
+                                                 Text="{Binding CoverLetter, UpdateSourceTrigger=PropertyChanged}"/>
+                                        <TextBlock Text="{Binding ApplyError}" Style="{StaticResource ErrorText}"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                                            <Button Content="Отправить отклик" Command="{Binding SubmitApplicationCommand}"/>
+                                            <Button Content="Отмена" Style="{StaticResource GhostButton}" Margin="8,0,0,0"
+                                                    Command="{Binding CloseApplyPanelCommand}"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <Separator Margin="0,24,0,0" Background="{StaticResource SurfaceBorderBrush}"/>
+
+                            <StackPanel DataContext="{Binding SelectedVacancy}">
+                                <TextBlock Text="Описание" Style="{StaticResource SectionTitle}"/>
+                                <TextBlock Text="{Binding Description}" Style="{StaticResource BodyText}"/>
+
+                                <StackPanel Visibility="{Binding Requirements, Converter={StaticResource StringToVisibility}}">
+                                    <TextBlock Text="Требования" Style="{StaticResource SectionTitle}"/>
+                                    <TextBlock Text="{Binding Requirements}" Style="{StaticResource BodyText}"/>
+                                </StackPanel>
+
+                                <TextBlock Text="О компании" Style="{StaticResource SectionTitle}"/>
+                                <TextBlock Text="{Binding CompanyName}" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                                <TextBlock Text="{Binding CompanyDescription}" Style="{StaticResource BodyText}" Margin="0,4,0,0"
+                                           Foreground="{StaticResource TextSecondaryBrush}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>
